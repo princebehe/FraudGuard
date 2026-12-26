@@ -18,7 +18,15 @@
 
 <br /><br />
 
-[Plain-English overview](#plain-english-overview) · [Key features](#key-features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Project structure](#project-structure) · [FAQ](#faq)
+[Plain-English overview](#plain-english-overview) · [Observed benchmark](#observed-benchmark) · [Key features](#key-features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Project structure](#project-structure) · [FAQ](#faq)
+
+</div>
+
+<div align="center">
+
+<br />
+
+<img src="assets/dashboard.png" alt="FraudGuard Streamlit dashboard showing LightGBM vs IsolationForest PR-AUC, Net Fraud Savings curve, and threshold metrics" width="1100" />
 
 </div>
 
@@ -32,6 +40,19 @@ In fraud detection, **accuracy is a trap**. If only `1.8%` of transactions are f
 1. **Builds leak-free history per user** — Calculates each cardholder's recent 1-hour transaction velocity and normal spending baseline using only *past* transactions.
 2. **Compares two approaches** — Benchmarks a supervised **LightGBM** classifier against an unsupervised **IsolationForest** anomaly detector on a strict chronological split.
 3. **Optimizes dollar savings** — Finds the alert threshold that maximizes net fraud savings after subtracting manual review costs, and lets you score single transactions or upload your own CSV.
+
+---
+
+## Observed Benchmark
+
+On the default 8,000-transaction chronological stream (`70/30` time split, `Avg Fraud Loss = $420`, `Review Cost = $12`):
+
+| Model / Metric | Result | Notes |
+| :--- | :--- | :--- |
+| **LightGBM (Supervised)** | `PR-AUC 0.716` / `ROC-AUC 0.941` | `0.0065 ms/tx` inference latency |
+| **IsolationForest (Unsupervised)** | `PR-AUC 0.349` | `0.0189 ms/tx` inference latency |
+| **At Default Threshold (`0.60`)** | `72.2%` Recall / `59.7%` Precision | `114` caught, `44` missed, `77` false alarms |
+| **Peak Net Fraud Savings** | `$52,632` | Achieved at optimal cutoff `0.10` |
 
 ---
 
@@ -90,6 +111,8 @@ FraudGuard/
 │   └── ci.yml                  # Automated ruff lint + pytest checks
 ├── .streamlit/
 │   └── config.toml             # Dual light/dark theme
+├── assets/
+│   └── dashboard.png           # Live Streamlit dashboard screenshot
 ├── src/fraud_sim/
 │   ├── __init__.py
 │   ├── data.py                 # Chronological stream generator & custom CSV loader
