@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraudguard"
+version = "0.1.0"
+description = "Real-time fraud and anomaly detection simulator with leak-free temporal features, LightGBM vs. IsolationForest, PR-AUC evaluation, and latency benchmarking."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "altair>=5.0.0",
+    "lightgbm>=4.5.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "streamlit>=1.57.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
